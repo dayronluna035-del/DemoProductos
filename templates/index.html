@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Store · Panel de Productos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <!-- Fondo animado -->
+  <div class="bg">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <canvas id="particles"></canvas>
+
+  <!-- ============================ LOGIN ============================ -->
+  <section id="login-view" class="view login-view">
+    <div class="login-wrap">
+      <div class="brand-side">
+        <div class="logo-badge"><span>N</span></div>
+        <h1 class="hero-title">
+          Gestiona tus<br />
+          <span class="gradient-text" id="typed">productos</span><span class="caret">|</span>
+        </h1>
+        <p class="hero-sub">Un panel futurista para crear, editar y controlar tu inventario en tiempo real.</p>
+        <ul class="features">
+          <li><span>⚡</span> CRUD instantáneo</li>
+          <li><span>📊</span> Métricas en vivo</li>
+          <li><span>🎨</span> Interfaz de otro nivel</li>
+        </ul>
+      </div>
+
+      <form id="login-form" class="glass login-card tilt" autocomplete="off" novalidate>
+        <div class="card-shine"></div>
+        <h2>Bienvenido de vuelta 👋</h2>
+        <p class="muted">Inicia sesión para entrar al panel</p>
+
+        <label class="field">
+          <span class="field-icon">👤</span>
+          <input type="text" id="username" placeholder=" " required />
+          <span class="field-label">Usuario</span>
+        </label>
+
+        <label class="field">
+          <span class="field-icon">🔒</span>
+          <input type="password" id="password" placeholder=" " required />
+          <span class="field-label">Contraseña</span>
+          <button type="button" class="eye" id="toggle-pass" aria-label="Mostrar contraseña">👁️</button>
+        </label>
+
+        <p class="form-error" id="login-error"></p>
+
+        <button type="submit" class="btn btn-primary btn-block" id="login-btn">
+          <span class="btn-text">Entrar al panel</span>
+          <span class="spinner"></span>
+        </button>
+
+        <div class="demo-hint">
+          <span class="pill">DEMO</span>
+          usuario <code>admin</code> · contraseña <code>admin123</code>
+          <button type="button" class="link" id="fill-demo">Autocompletar</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============================ DASHBOARD ============================ -->
+  <section id="app-view" class="view app-view hidden">
+    <header class="topbar glass">
+      <div class="topbar-left">
+        <div class="logo-badge sm"><span>N</span></div>
+        <div>
+          <strong>Nova Store</strong>
+          <small class="muted">Panel de productos</small>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="live"><i></i> En vivo · se reinicia al refrescar</span>
+        <div class="user-chip">
+          <div class="avatar" id="avatar">A</div>
+          <span id="user-name">Admin</span>
+        </div>
+        <button class="btn btn-ghost" id="logout-btn" title="Cerrar sesión">⏻ Salir</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Stats -->
+      <section class="stats">
+        <article class="stat glass" style="--c1:#8b5cf6;--c2:#ec4899">
+          <div class="stat-icon">📦</div>
+          <div><small>Productos</small><h3 data-count="total">0</h3></div>
+        </article>
+        <article class="stat glass" style="--c1:#06b6d4;--c2:#3b82f6">
+          <div class="stat-icon">🧮</div>
+          <div><small>Unidades en stock</small><h3 data-count="units">0</h3></div>
+        </article>
+        <article class="stat glass" style="--c1:#10b981;--c2:#84cc16">
+          <div class="stat-icon">💰</div>
+          <div><small>Valor de inventario</small><h3 data-count="value" data-money>0</h3></div>
+        </article>
+        <article class="stat glass" style="--c1:#f59e0b;--c2:#ef4444">
+          <div class="stat-icon">⚠️</div>
+          <div><small>Stock bajo / agotado</small><h3 data-count="low">0</h3></div>
+        </article>
+      </section>
+
+      <!-- Toolbar -->
+      <section class="toolbar glass">
+        <div class="search">
+          <span>🔎</span>
+          <input type="search" id="search" placeholder="Buscar por nombre o descripción..." />
+        </div>
+        <select id="sort" class="select">
+          <option value="recent">Más recientes</option>
+          <option value="name">Nombre A-Z</option>
+          <option value="price-desc">Precio: mayor a menor</option>
+          <option value="price-asc">Precio: menor a mayor</option>
+          <option value="stock-asc">Stock: menor a mayor</option>
+        </select>
+        <div class="view-toggle">
+          <button class="active" data-view="grid" title="Tarjetas">▦</button>
+          <button data-view="table" title="Tabla">☰</button>
+        </div>
+        <button class="btn btn-primary" id="new-btn"><span class="plus">＋</span> Nuevo producto</button>
+      </section>
+
+      <div class="chips" id="chips"></div>
+
+      <!-- Listado -->
+      <section id="grid" class="grid"></section>
+
+      <section id="table-wrap" class="glass table-wrap hidden">
+        <table>
+          <thead>
+            <tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th></th></tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </section>
+
+      <div id="empty" class="empty hidden">
+        <div class="empty-emoji">🛸</div>
+        <h3>No hay productos por aquí</h3>
+        <p class="muted">Prueba otro filtro o crea uno nuevo.</p>
+      </div>
+    </main>
+  </section>
+
+  <!-- ============================ MODAL PRODUCTO ============================ -->
+  <div class="modal-backdrop hidden" id="product-modal">
+    <form class="modal glass" id="product-form" novalidate>
+      <div class="modal-head">
+        <h2 id="modal-title">Nuevo producto</h2>
+        <button type="button" class="close" data-close>✕</button>
+      </div>
+
+      <div class="emoji-row">
+        <div class="emoji-preview" id="emoji-preview">📦</div>
+        <div class="emoji-picker" id="emoji-picker"></div>
+      </div>
+
+      <div class="form-grid">
+        <label class="input span-2">
+          <span>Nombre</span>
+          <input name="name" maxlength="60" placeholder="Ej. Auriculares Galaxy" />
+          <em class="err" data-err="name"></em>
+        </label>
+        <label class="input">
+          <span>Categoría</span>
+          <select name="category"></select>
+          <em class="err" data-err="category"></em>
+        </label>
+        <label class="input">
+          <span>Precio (USD)</span>
+          <input name="price" type="number" step="0.01" min="0" placeholder="0.00" />
+          <em class="err" data-err="price"></em>
+        </label>
+        <label class="input">
+          <span>Stock</span>
+          <input name="stock" type="number" step="1" min="0" placeholder="0" />
+          <em class="err" data-err="stock"></em>
+        </label>
+        <label class="input span-2">
+          <span>Descripción</span>
+          <textarea name="description" rows="3" maxlength="200" placeholder="Describe brevemente el producto..."></textarea>
+        </label>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="save-btn">
+          <span class="btn-text">Guardar</span><span class="spinner"></span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ============================ MODAL CONFIRMAR ============================ -->
+  <div class="modal-backdrop hidden" id="confirm-modal">
+    <div class="modal glass confirm">
+      <div class="confirm-icon">🗑️</div>
+      <h2>¿Eliminar producto?</h2>
+      <p class="muted" id="confirm-text"></p>
+      <div class="modal-foot center">
+        <button type="button" class="btn btn-ghost" data-close>Cancelar</button>
+        <button type="button" class="btn btn-danger" id="confirm-yes">Sí, eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
