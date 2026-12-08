@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="12" skipped="0" tests="155" time="0.723" timestamp="2026-12-07T22:58:27.445205-06:00"><testcase classname="tests.acceptance.test_user_stories.TestHU01IniciarSesion" name="test_credenciales_validas_dan_acceso" time="0.006" /><testcase classname="tests.acceptance.test_user_stories.TestHU01IniciarSesion" name="test_credenciales_invalidas_muestran_mensaje" time="0.003" /><testcase classname="tests.acceptance.test_user_stories.TestHU01IniciarSesion" name="test_sin_sesion_no_se_ve_el_catalogo" time="0.003" /><testcase classname="tests.acceptance.test_user_stories.TestHU02ConsultarCatalogo" name="test_catalogo_inicial_con_datos_para_la_interfaz" time="0.003" /><testcase classname="tests.acceptance.test_user_stories.TestHU02ConsultarCatalogo" name="test_metricas_del_panel" time="0.003" /><testcase classname="tests.acceptance.test_user_stories.TestHU03CrearProducto" name="test_producto_creado_aparece_en_el_catalogo" time="0.003" /><testcase classname="tests.acceptance.test_user_stories.TestHU03CrearProducto" name="test_datos_incompletos_indican_que_corregir" time="0.003" /><testcase classname="tests.acceptance.test_user_stories.TestHU04EditarProducto" name="test_cambios_se_reflejan_en_el_catalogo" time="0.003" /><testcase classname="tests.acceptance.test_user_stories.TestHU05EliminarProducto" name="test_producto_eliminado_desaparece" time="0.004" /><testcase classname="tests.acceptance.test_user_stories.TestHU06DatosSoloEnTiempoReal" name="test_al_refrescar_se_restaura_el_catalogo" time="0.003" /><testcase classname="tests.acceptance.test_user_stories.TestHU07CerrarSesion" name="test_tras_cerrar_sesion_el_token_deja_de_servir" time="0.003" /><testcase classname="tests.acceptance.test_user_stories.TestHU08SesionesIndependientes" name="test_cambios_aislados_por_sesion" time="0.004" /><testcase classname="tests.integration.test_api.TestPaginaYEstaticos" name="test_pagina_principal" time="0.006" /><testcase classname="tests.integration.test_api.TestPaginaYEstaticos" name="test_archivos_estaticos[/static/css/styles.css-text/css]" time="0.005" /><testcase classname="tests.integration.test_api.TestPaginaYEstaticos" name="test_archivos_estaticos[/static/js/app.js-text/javascript]" time="0.003" /><testcase classname="tests.integration.test_api.TestAuthApi" name="test_login_correcto" time="0.003" /><testcase classname="tests.integration.test_api.TestAuthApi" name="test_login_incorrecto" time="0.003" /><testcase classname="tests.integration.test_api.TestAuthApi" name="test_login_sin_cuerpo_valido[kwargs0]" time="0.003" /><testcase classname="tests.integration.test_api.TestAuthApi" name="test_login_sin_cuerpo_valido[kwargs1]" time="0.003" /><testcase classname="tests.integration.test_api.TestAuthApi" name="test_login_sin_cuerpo_valido[kwargs2]" time="0.003" /><testcase classname="tests.integration.test_api.TestAuthApi" name="test_me_con_token" time="0.003" /><testcase classname="tests.integration.test_api.TestAuthApi" name="test_logout_invalida_el_token" time="0.003" /><testcase classname="tests.integration.test_api.TestAuthApi" name="test_categorias_publicas" time="0.004" /><testcase classname="tests.integration.test_api.TestProductsApi" name="test_listar" time="0.003" /><testcase classname="tests.integration.test_api.TestProductsApi" name="test_ciclo_crud_completo" time="0.004" /><testcase classname="tests.integration.test_api.TestProductsApi" name="test_crear_invalido_devuelve_422_con_campos" time="0.003" /><testcase classname="tests.integration.test_api.TestProductsApi" name="test_producto_inexistente_404[get]" time="0.003" /><testcase classname="tests.integration.test_api.TestProductsApi" name="test_producto_inexistente_404[put]" time="0.003" /><testcase classname="tests.integration.test_api.TestProductsApi" name="test_producto_inexistente_404[delete]" time="0.003" /><testcase classname="tests.integration.test_api.TestProductsApi" name="test_id_no_numerico_404" time="0.003" /><testcase classname="tests.integration.test_api.TestProductsApi" name="test_metodo_no_permitido_405" time="0.004" /><testcase classname="tests.integration.test_api.TestProductsApi" name="test_reset_restaura_catalogo" time="0.003" /><testcase classname="tests.integration.test_api.TestProductsApi" name="test_respuesta_utf8_con_emojis" time="0.004" /><testcase classname="tests.integration.test_api.TestProductsApi" name="test_cuerpo_json_que_no_es_objeto[body0]" time="0.003"><failure message="AttributeError: 'list' object has no attribute 'get'">self = &lt;tests.integration.test_api.TestProductsApi object at 0x10855f400&gt;
+client = &lt;FlaskClient &lt;Flask 'backend'&gt;&gt;
+auth_headers = {'Authorization': 'Bearer AGzRcTrUwOeixTCRQdZhoAT51H_DwqsK1kQJLauHqGc'}
+body = [1, 2]
+
+    @pytest.mark.parametrize("body", [[1, 2], "texto", 123])
+    def test_cuerpo_json_que_no_es_objeto(self, client, auth_headers, body):
+&gt;       r = client.post("/api/products", json=body, headers=auth_headers)
+
+tests/integration/test_api.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.9/site-packages/werkzeug/test.py:1171: in post
+    return self.open(*args, **kw)
+.venv/lib/python3.9/site-packages/flask/testing.py:235: in open
+    response = super().open(
+.venv/lib/python3.9/site-packages/werkzeug/test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+.venv/lib/python3.9/site-packages/werkzeug/test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+.venv/lib/python3.9/site-packages/werkzeug/test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+.venv/lib/python3.9/site-packages/flask/app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+.venv/lib/python3.9/site-packages/flask/app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+.venv/lib/python3.9/site-packages/flask/app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+.venv/lib/python3.9/site-packages/flask/app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+.venv/lib/python3.9/site-packages/flask/app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+.venv/lib/python3.9/site-packages/flask/app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+backend/api.py:42: in wrapper
+    return fn(*args, **kwargs)
+backend/api.py:102: in create
+    return jsonify(self.service.create(self._json()).to_dict()), 201
+backend/services.py:74: in create
+    clean = self._validator.validate(data)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;backend.validators.ProductValidator object at 0x1088302b0&gt;
+data = [1, 2], partial = False
+
+    def validate(self, data: Dict[str, Any], partial: bool = False) -&gt; Dict[str, Any]:
+        clean: Dict[str, Any] = {}
+        errors: Dict[str, str] = {}
+    
+        for name in self.FIELDS:
+            if partial and name not in data:
+                continue
+            cleaner: Callable[[Any], Any] = getattr(self, f"_clean_{name}")
+            try:
+&gt;               clean[name] = cleaner(data.get(name))
+E               AttributeError: 'list' object has no attribute 'get'
+
+backend/validators.py:30: AttributeError</failure></testcase><testcase classname="tests.integration.test_api.TestProductsApi" name="test_cuerpo_json_que_no_es_objeto[texto]" time="0.003"><failure message="AttributeError: 'str' object has no attribute 'get'">self = &lt;tests.integration.test_api.TestProductsApi object at 0x10855f820&gt;
+client = &lt;FlaskClient &lt;Flask 'backend'&gt;&gt;
+auth_headers = {'Authorization': 'Bearer 9oR-gTvg4CJnm58yrWJKiSFdhwhiKqpYno0n4eHiVIc'}
+body = 'texto'
+
+    @pytest.mark.parametrize("body", [[1, 2], "texto", 123])
+    def test_cuerpo_json_que_no_es_objeto(self, client, auth_headers, body):
+&gt;       r = client.post("/api/products", json=body, headers=auth_headers)
+
+tests/integration/test_api.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.9/site-packages/werkzeug/test.py:1171: in post
+    return self.open(*args, **kw)
+.venv/lib/python3.9/site-packages/flask/testing.py:235: in open
+    response = super().open(
+.venv/lib/python3.9/site-packages/werkzeug/test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+.venv/lib/python3.9/site-packages/werkzeug/test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+.venv/lib/python3.9/site-packages/werkzeug/test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+.venv/lib/python3.9/site-packages/flask/app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+.venv/lib/python3.9/site-packages/flask/app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+.venv/lib/python3.9/site-packages/flask/app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+.venv/lib/python3.9/site-packages/flask/app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+.venv/lib/python3.9/site-packages/flask/app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+.venv/lib/python3.9/site-packages/flask/app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+backend/api.py:42: in wrapper
+    return fn(*args, **kwargs)
+backend/api.py:102: in create
+    return jsonify(self.service.create(self._json()).to_dict()), 201
+backend/services.py:74: in create
+    clean = self._validator.validate(data)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;backend.validators.ProductValidator object at 0x108b26760&gt;
+data = 'texto', partial = False
+
+    def validate(self, data: Dict[str, Any], partial: bool = False) -&gt; Dict[str, Any]:
+        clean: Dict[str, Any] = {}
+        errors: Dict[str, str] = {}
+    
+        for name in self.FIELDS:
+            if partial and name not in data:
+                continue
+            cleaner: Callable[[Any], Any] = getattr(self, f"_clean_{name}")
+            try:
+&gt;               clean[name] = cleaner(data.get(name))
+E               AttributeError: 'str' object has no attribute 'get'
+
+backend/validators.py:30: AttributeError</failure></testcase><testcase classname="tests.integration.test_api.TestProductsApi" name="test_cuerpo_json_que_no_es_objeto[123]" time="0.003"><failure message="AttributeError: 'int' object has no attribute 'get'">self = &lt;tests.integration.test_api.TestProductsApi object at 0x10855f340&gt;
+client = &lt;FlaskClient &lt;Flask 'backend'&gt;&gt;
+auth_headers = {'Authorization': 'Bearer FMRvmg6a90JQJUZ-sW-ibKfI_7_lZ_1NCGNEyZILKzw'}
+body = 123
+
+    @pytest.mark.parametrize("body", [[1, 2], "texto", 123])
+    def test_cuerpo_json_que_no_es_objeto(self, client, auth_headers, body):
+&gt;       r = client.post("/api/products", json=body, headers=auth_headers)
+
+tests/integration/test_api.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.9/site-packages/werkzeug/test.py:1171: in post
+    return self.open(*args, **kw)
+.venv/lib/python3.9/site-packages/flask/testing.py:235: in open
+    response = super().open(
+.venv/lib/python3.9/site-packages/werkzeug/test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+.venv/lib/python3.9/site-packages/werkzeug/test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+.venv/lib/python3.9/site-packages/werkzeug/test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+.venv/lib/python3.9/site-packages/flask/app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+.venv/lib/python3.9/site-packages/flask/app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+.venv/lib/python3.9/site-packages/flask/app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+.venv/lib/python3.9/site-packages/flask/app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+.venv/lib/python3.9/site-packages/flask/app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+.venv/lib/python3.9/site-packages/flask/app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+backend/api.py:42: in wrapper
+    return fn(*args, **kwargs)
+backend/api.py:102: in create
+    return jsonify(self.service.create(self._json()).to_dict()), 201
+backend/services.py:74: in create
+    clean = self._validator.validate(data)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;backend.validators.ProductValidator object at 0x1088a0640&gt;, data = 123
+partial = False
+
+    def validate(self, data: Dict[str, Any], partial: bool = False) -&gt; Dict[str, Any]:
+        clean: Dict[str, Any] = {}
+        errors: Dict[str, str] = {}
+    
+        for name in self.FIELDS:
+            if partial and name not in data:
+                continue
+            cleaner: Callable[[Any], Any] = getattr(self, f"_clean_{name}")
+            try:
+&gt;               clean[name] = cleaner(data.get(name))
+E               AttributeError: 'int' object has no attribute 'get'
+
+backend/validators.py:30: AttributeError</failure></testcase><testcase classname="tests.integration.test_api.TestProductsApi" name="test_login_con_json_que_no_es_objeto[body0]" time="0.003"><failure message="AttributeError: 'list' object has no attribute 'get'">self = &lt;tests.integration.test_api.TestProductsApi object at 0x10855f970&gt;
+client = &lt;FlaskClient &lt;Flask 'backend'&gt;&gt;, body = [1, 2]
+
+    @pytest.mark.parametrize("body", [[1, 2], "texto"])
+    def test_login_con_json_que_no_es_objeto(self, client, body):
+&gt;       assert client.post("/api/login", json=body).status_code in (401, 422)
+
+tests/integration/test_api.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.9/site-packages/werkzeug/test.py:1171: in post
+    return self.open(*args, **kw)
+.venv/lib/python3.9/site-packages/flask/testing.py:235: in open
+    response = super().open(
+.venv/lib/python3.9/site-packages/werkzeug/test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+.venv/lib/python3.9/site-packages/werkzeug/test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+.venv/lib/python3.9/site-packages/werkzeug/test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+.venv/lib/python3.9/site-packages/flask/app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+.venv/lib/python3.9/site-packages/flask/app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+.venv/lib/python3.9/site-packages/flask/app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+.venv/lib/python3.9/site-packages/flask/app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+.venv/lib/python3.9/site-packages/flask/app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+.venv/lib/python3.9/site-packages/flask/app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;backend.api.AuthController object at 0x108945d90&gt;
+
+    def login(self):
+        data = self._json()
+&gt;       session = self.auth.login(str(data.get("username", "")), str(data.get("password", "")))
+E       AttributeError: 'list' object has no attribute 'get'
+
+backend/api.py:60: AttributeError</failure></testcase><testcase classname="tests.integration.test_api.TestProductsApi" name="test_login_con_json_que_no_es_objeto[texto]" time="0.003"><failure message="AttributeError: 'str' object has no attribute 'get'">self = &lt;tests.integration.test_api.TestProductsApi object at 0x10855fbe0&gt;
+client = &lt;FlaskClient &lt;Flask 'backend'&gt;&gt;, body = 'texto'
+
+    @pytest.mark.parametrize("body", [[1, 2], "texto"])
+    def test_login_con_json_que_no_es_objeto(self, client, body):
+&gt;       assert client.post("/api/login", json=body).status_code in (401, 422)
+
+tests/integration/test_api.py:120: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.9/site-packages/werkzeug/test.py:1171: in post
+    return self.open(*args, **kw)
+.venv/lib/python3.9/site-packages/flask/testing.py:235: in open
+    response = super().open(
+.venv/lib/python3.9/site-packages/werkzeug/test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+.venv/lib/python3.9/site-packages/werkzeug/test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+.venv/lib/python3.9/site-packages/werkzeug/test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+.venv/lib/python3.9/site-packages/flask/app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+.venv/lib/python3.9/site-packages/flask/app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+.venv/lib/python3.9/site-packages/flask/app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+.venv/lib/python3.9/site-packages/flask/app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+.venv/lib/python3.9/site-packages/flask/app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+.venv/lib/python3.9/site-packages/flask/app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;backend.api.AuthController object at 0x107eb5760&gt;
+
+    def login(self):
+        data = self._json()
+&gt;       session = self.auth.login(str(data.get("username", "")), str(data.get("password", "")))
+E       AttributeError: 'str' object has no attribute 'get'
+
+backend/api.py:60: AttributeError</failure></testcase><testcase classname="tests.performance.test_performance" name="test_crear_1000_productos_en_servicio" time="0.005" /><testcase classname="tests.performance.test_performance" name="test_api_200_altas_y_listado" time="0.046" /><testcase classname="tests.performance.test_performance" name="test_100_logins_consecutivos" time="0.025" /><testcase classname="tests.security.test_security" name="test_endpoints_protegidos_sin_token[get-/api/me]" time="0.003" /><testcase classname="tests.security.test_security" name="test_endpoints_protegidos_sin_token[post-/api/logout]" time="0.003" /><testcase classname="tests.security.test_security" name="test_endpoints_protegidos_sin_token[get-/api/products]" time="0.003" /><testcase classname="tests.security.test_security" name="test_endpoints_protegidos_sin_token[post-/api/products]" time="0.002" /><testcase classname="tests.security.test_security" name="test_endpoints_protegidos_sin_token[post-/api/products/reset]" time="0.003" /><testcase classname="tests.security.test_security" name="test_endpoints_protegidos_sin_token[get-/api/products/1]" time="0.002" /><testcase classname="tests.security.test_security" name="test_endpoints_protegidos_sin_token[put-/api/products/1]" time="0.002" /><testcase classname="tests.security.test_security" name="test_endpoints_protegidos_sin_token[delete-/api/products/1]" time="0.002" /><testcase classname="tests.security.test_security" name="test_cabeceras_authorization_invalidas[Bearer ]" time="0.002" /><testcase classname="tests.security.test_security" name="test_cabeceras_authorization_invalidas[Bearer token-falso]" time="0.002" /><testcase classname="tests.security.test_security" name="test_cabeceras_authorization_invalidas[token-sin-bearer]" time="0.002" /><testcase classname="tests.security.test_security" name="test_cabeceras_authorization_invalidas[Basic YWRtaW46YWRtaW4xMjM=]" time="0.002" /><testcase classname="tests.security.test_security" name="test_password_nunca_aparece_en_respuestas" time="0.003" /><testcase classname="tests.security.test_security" name="test_tokens_unicos_y_largos" time="0.026" /><testcase classname="tests.security.test_security" name="test_un_token_no_accede_a_datos_de_otra_sesion" time="0.003" /><testcase classname="tests.security.test_security" name="test_html_malicioso_se_guarda_como_texto" time="0.003" /><testcase classname="tests.security.test_security" name="test_frontend_escapa_contenido_de_usuario" time="0.000" /><testcase classname="tests.security.test_security" name="test_modo_debug_desactivado_por_defecto" time="0.002" /><testcase classname="tests.security.test_security" name="test_app_py_no_fuerza_modo_debug" time="0.000"><failure message="assert 'debug=True' not in '&quot;&quot;&quot;Punto de...port=5050)\n'&#10;  &#10;  'debug=True' is contained here:&#10;      app.run(debug=True, port=5050)&#10;  ?           ++++++++++">def test_app_py_no_fuerza_modo_debug():
+        """Con debug=True fijo, el depurador de Werkzeug permite ejecutar código remoto."""
+        src = (Path(__file__).resolve().parents[2] / "app.py").read_text(encoding="utf-8")
+&gt;       assert "debug=True" not in src
+E       assert 'debug=True' not in '"""Punto de...port=5050)\n'
+E         
+E         'debug=True' is contained here:
+E             app.run(debug=True, port=5050)
+E         ?           ++++++++++
+
+tests/security/test_security.py:81: AssertionError</failure></testcase><testcase classname="tests.unit.test_models.TestProduct" name="test_stock_status_segun_umbral[0-out]" time="0.000" /><testcase classname="tests.unit.test_models.TestProduct" name="test_stock_status_segun_umbral[1-low]" time="0.000" /><testcase classname="tests.unit.test_models.TestProduct" name="test_stock_status_segun_umbral[5-low]" time="0.000" /><testcase classname="tests.unit.test_models.TestProduct" name="test_stock_status_segun_umbral[6-ok]" time="0.000" /><testcase classname="tests.unit.test_models.TestProduct" name="test_stock_status_segun_umbral[100-ok]" time="0.000" /><testcase classname="tests.unit.test_models.TestProduct" name="test_valor_de_inventario_redondeado" time="0.000" /><testcase classname="tests.unit.test_models.TestProduct" name="test_valores_por_defecto" time="0.000" /><testcase classname="tests.unit.test_models.TestProduct" name="test_update_modifica_campos_y_marca_fecha" time="0.000" /><testcase classname="tests.unit.test_models.TestProduct" name="test_update_no_modifica_id_ni_fecha_de_creacion" time="0.000" /><testcase classname="tests.unit.test_models.TestProduct" name="test_update_ignora_atributos_desconocidos" time="0.000" /><testcase classname="tests.unit.test_models.TestProduct" name="test_to_dict_incluye_estado_y_excluye_constantes" time="0.000" /><testcase classname="tests.unit.test_models.TestUser" name="test_check_password" time="0.000" /><testcase classname="tests.unit.test_models.TestUser" name="test_datos_publicos_no_exponen_password" time="0.000" /><testcase classname="tests.unit.test_repositories.TestInMemoryProductRepository" name="test_carga_inicial_con_ids_consecutivos" time="0.000" /><testcase classname="tests.unit.test_repositories.TestInMemoryProductRepository" name="test_add_asigna_id_incremental" time="0.000" /><testcase classname="tests.unit.test_repositories.TestInMemoryProductRepository" name="test_get_inexistente_lanza_not_found" time="0.000" /><testcase classname="tests.unit.test_repositories.TestInMemoryProductRepository" name="test_remove_elimina_y_devuelve" time="0.000" /><testcase classname="tests.unit.test_repositories.TestInMemoryProductRepository" name="test_remove_inexistente_lanza_not_found" time="0.000" /><testcase classname="tests.unit.test_repositories.TestInMemoryProductRepository" name="test_ids_no_se_reutilizan_tras_borrar" time="0.000" /><testcase classname="tests.unit.test_repositories.TestInMemoryProductRepository" name="test_reset_restaura_semilla_e_ids" time="0.000" /><testcase classname="tests.unit.test_repositories.TestInMemoryProductRepository" name="test_modificar_no_altera_los_datos_semilla" time="0.000" /><testcase classname="tests.unit.test_repositories.TestInMemoryProductRepository" name="test_repositorios_independientes" time="0.000" /><testcase classname="tests.unit.test_repositories.TestInMemoryProductRepository" name="test_repositorio_abstracto_no_instanciable" time="0.000" /><testcase classname="tests.unit.test_repositories.TestInMemoryUserRepository" name="test_find_existente" time="0.000" /><testcase classname="tests.unit.test_repositories.TestInMemoryUserRepository" name="test_find_inexistente" time="0.000" /><testcase classname="tests.unit.test_services.TestAuthService" name="test_login_correcto_crea_sesion" time="0.000" /><testcase classname="tests.unit.test_services.TestAuthService" name="test_usuario_insensible_a_mayusculas_y_espacios[ADMIN]" time="0.000" /><testcase classname="tests.unit.test_services.TestAuthService" name="test_usuario_insensible_a_mayusculas_y_espacios[  admin  ]" time="0.000" /><testcase classname="tests.unit.test_services.TestAuthService" name="test_usuario_insensible_a_mayusculas_y_espacios[Admin]" time="0.000" /><testcase classname="tests.unit.test_services.TestAuthService" name="test_login_incorrecto[admin-mala]" time="0.000" /><testcase classname="tests.unit.test_services.TestAuthService" name="test_login_incorrecto[admin-]" time="0.000" /><testcase classname="tests.unit.test_services.TestAuthService" name="test_login_incorrecto[admin-ADMIN123]" time="0.000" /><testcase classname="tests.unit.test_services.TestAuthService" name="test_login_incorrecto[otro-admin123]" time="0.000" /><testcase classname="tests.unit.test_services.TestAuthService" name="test_login_incorrecto[-]" time="0.000" /><testcase classname="tests.unit.test_services.TestAuthService" name="test_logout_invalida_token" time="0.000" /><testcase classname="tests.unit.test_services.TestAuthService" name="test_logout_de_token_desconocido_no_falla" time="0.000" /><testcase classname="tests.unit.test_services.TestSessionManager" name="test_token_invalido[]" time="0.000" /><testcase classname="tests.unit.test_services.TestSessionManager" name="test_token_invalido[None]" time="0.000" /><testcase classname="tests.unit.test_services.TestSessionManager" name="test_token_invalido[inventado]" time="0.000" /><testcase classname="tests.unit.test_services.TestSessionManager" name="test_cada_sesion_tiene_inventario_propio" time="0.000" /><testcase classname="tests.unit.test_services.TestProductService" name="test_list" time="0.000" /><testcase classname="tests.unit.test_services.TestProductService" name="test_create_valida_y_persiste" time="0.000" /><testcase classname="tests.unit.test_services.TestProductService" name="test_create_invalido_no_persiste" time="0.000" /><testcase classname="tests.unit.test_services.TestProductService" name="test_update_parcial" time="0.000" /><testcase classname="tests.unit.test_services.TestProductService" name="test_update_invalido_no_modifica_producto" time="0.000" /><testcase classname="tests.unit.test_services.TestProductService" name="test_update_inexistente" time="0.000" /><testcase classname="tests.unit.test_services.TestProductService" name="test_delete" time="0.000" /><testcase classname="tests.unit.test_services.TestProductService" name="test_reset" time="0.000" /><testcase classname="tests.unit.test_services.TestExcepciones" name="test_codigos_http[AppError-400]" time="0.000" /><testcase classname="tests.unit.test_services.TestExcepciones" name="test_codigos_http[ValidationError-422]" time="0.000" /><testcase classname="tests.unit.test_services.TestExcepciones" name="test_codigos_http[NotFoundError-404]" time="0.000" /><testcase classname="tests.unit.test_services.TestExcepciones" name="test_codigos_http[AuthenticationError-401]" time="0.000" /><testcase classname="tests.unit.test_services.TestExcepciones" name="test_to_dict_sin_y_con_campos" time="0.000" /><testcase classname="tests.unit.test_validators.TestPayloadValido" name="test_normaliza_tipos_y_espacios" time="0.000" /><testcase classname="tests.unit.test_validators.TestPayloadValido" name="test_descripcion_se_trunca_a_200" time="0.000" /><testcase classname="tests.unit.test_validators.TestPayloadValido" name="test_acumula_todos_los_errores" time="0.000" /><testcase classname="tests.unit.test_validators.TestNombre" name="test_limites_validos[ab]" time="0.000" /><testcase classname="tests.unit.test_validators.TestNombre" name="test_limites_validos[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]" time="0.000" /><testcase classname="tests.unit.test_validators.TestNombre" name="test_limites_invalidos[]" time="0.000" /><testcase classname="tests.unit.test_validators.TestNombre" name="test_limites_invalidos[a]" time="0.000" /><testcase classname="tests.unit.test_validators.TestNombre" name="test_limites_invalidos[   ]" time="0.000" /><testcase classname="tests.unit.test_validators.TestNombre" name="test_limites_invalidos[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]" time="0.000" /><testcase classname="tests.unit.test_validators.TestNombre" name="test_limites_invalidos[None]" time="0.000" /><testcase classname="tests.unit.test_validators.TestCategoria" name="test_categoria_fuera_de_catalogo[]" time="0.000" /><testcase classname="tests.unit.test_validators.TestCategoria" name="test_categoria_fuera_de_catalogo[Comida]" time="0.000" /><testcase classname="tests.unit.test_validators.TestCategoria" name="test_categoria_fuera_de_catalogo[audio]" time="0.000" /><testcase classname="tests.unit.test_validators.TestCategoria" name="test_categoria_fuera_de_catalogo[None]" time="0.000" /><testcase classname="tests.unit.test_validators.TestPrecio" name="test_precios_validos[0-0.0_0]" time="0.000" /><testcase classname="tests.unit.test_validators.TestPrecio" name="test_precios_validos[0-0.0_1]" time="0.000" /><testcase classname="tests.unit.test_validators.TestPrecio" name="test_precios_validos[1299.99-1299.99]" time="0.000" /><testcase classname="tests.unit.test_validators.TestPrecio" name="test_precios_validos[5-5.0]" time="0.000" /><testcase classname="tests.unit.test_validators.TestPrecio" name="test_precios_invalidos[-0.01]" time="0.000" /><testcase classname="tests.unit.test_validators.TestPrecio" name="test_precios_invalidos[-1]" time="0.000" /><testcase classname="tests.unit.test_validators.TestPrecio" name="test_precios_invalidos[abc]" time="0.000" /><testcase classname="tests.unit.test_validators.TestPrecio" name="test_precios_invalidos[]" time="0.000" /><testcase classname="tests.unit.test_validators.TestPrecio" name="test_precios_invalidos[None]" time="0.000" /><testcase classname="tests.unit.test_validators.TestPrecio" name="test_precios_invalidos[price5]" time="0.000" /><testcase classname="tests.unit.test_validators.TestPrecio" name="test_precios_invalidos[nan]" time="0.000"><failure message="Failed: DID NOT RAISE &lt;class 'backend.exceptions.ValidationError'&gt;">self = &lt;tests.unit.test_validators.TestPrecio object at 0x1086f6bb0&gt;
+validator = &lt;backend.validators.ProductValidator object at 0x108774f40&gt;
+valid_payload = {'category': 'Audio', 'description': 'Micrófono de condensador USB.', 'emoji': '#x1F3A4', 'name': 'Micrófono Stellar', ...}
+price = 'nan'
+
+    @pytest.mark.parametrize("price", [-0.01, -1, "abc", "", None, [], "nan", "inf", float("inf"), True])
+    def test_precios_invalidos(self, validator, valid_payload, price):
+        valid_payload["price"] = price
+&gt;       assert "price" in errors_of(validator, valid_payload)
+
+tests/unit/test_validators.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+validator = &lt;backend.validators.ProductValidator object at 0x108774f40&gt;
+payload = {'category': 'Audio', 'description': 'Micrófono de condensador USB.', 'emoji': '#x1F3A4', 'name': 'Micrófono Stellar', ...}
+partial = False
+
+    def errors_of(validator, payload, partial=False):
+        with pytest.raises(ValidationError) as exc:
+&gt;           validator.validate(payload, partial=partial)
+E           Failed: DID NOT RAISE &lt;class 'backend.exceptions.ValidationError'&gt;
+
+tests/unit/test_validators.py:11: Failed</failure></testcase><testcase classname="tests.unit.test_validators.TestPrecio" name="test_precios_invalidos[inf0]" time="0.000"><failure message="Failed: DID NOT RAISE &lt;class 'backend.exceptions.ValidationError'&gt;">self = &lt;tests.unit.test_validators.TestPrecio object at 0x1086f67f0&gt;
+validator = &lt;backend.validators.ProductValidator object at 0x108774760&gt;
+valid_payload = {'category': 'Audio', 'description': 'Micrófono de condensador USB.', 'emoji': '#x1F3A4', 'name': 'Micrófono Stellar', ...}
+price = 'inf'
+
+    @pytest.mark.parametrize("price", [-0.01, -1, "abc", "", None, [], "nan", "inf", float("inf"), True])
+    def test_precios_invalidos(self, validator, valid_payload, price):
+        valid_payload["price"] = price
+&gt;       assert "price" in errors_of(validator, valid_payload)
+
+tests/unit/test_validators.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+validator = &lt;backend.validators.ProductValidator object at 0x108774760&gt;
+payload = {'category': 'Audio', 'description': 'Micrófono de condensador USB.', 'emoji': '#x1F3A4', 'name': 'Micrófono Stellar', ...}
+partial = False
+
+    def errors_of(validator, payload, partial=False):
+        with pytest.raises(ValidationError) as exc:
+&gt;           validator.validate(payload, partial=partial)
+E           Failed: DID NOT RAISE &lt;class 'backend.exceptions.ValidationError'&gt;
+
+tests/unit/test_validators.py:11: Failed</failure></testcase><testcase classname="tests.unit.test_validators.TestPrecio" name="test_precios_invalidos[inf1]" time="0.000"><failure message="Failed: DID NOT RAISE &lt;class 'backend.exceptions.ValidationError'&gt;">self = &lt;tests.unit.test_validators.TestPrecio object at 0x1086f6580&gt;
+validator = &lt;backend.validators.ProductValidator object at 0x1087f8fd0&gt;
+valid_payload = {'category': 'Audio', 'description': 'Micrófono de condensador USB.', 'emoji': '#x1F3A4', 'name': 'Micrófono Stellar', ...}
+price = inf
+
+    @pytest.mark.parametrize("price", [-0.01, -1, "abc", "", None, [], "nan", "inf", float("inf"), True])
+    def test_precios_invalidos(self, validator, valid_payload, price):
+        valid_payload["price"] = price
+&gt;       assert "price" in errors_of(validator, valid_payload)
+
+tests/unit/test_validators.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+validator = &lt;backend.validators.ProductValidator object at 0x1087f8fd0&gt;
+payload = {'category': 'Audio', 'description': 'Micrófono de condensador USB.', 'emoji': '#x1F3A4', 'name': 'Micrófono Stellar', ...}
+partial = False
+
+    def errors_of(validator, payload, partial=False):
+        with pytest.raises(ValidationError) as exc:
+&gt;           validator.validate(payload, partial=partial)
+E           Failed: DID NOT RAISE &lt;class 'backend.exceptions.ValidationError'&gt;
+
+tests/unit/test_validators.py:11: Failed</failure></testcase><testcase classname="tests.unit.test_validators.TestPrecio" name="test_precios_invalidos[True]" time="0.000"><failure message="Failed: DID NOT RAISE &lt;class 'backend.exceptions.ValidationError'&gt;">self = &lt;tests.unit.test_validators.TestPrecio object at 0x1086f69a0&gt;
+validator = &lt;backend.validators.ProductValidator object at 0x1088198e0&gt;
+valid_payload = {'category': 'Audio', 'description': 'Micrófono de condensador USB.', 'emoji': '#x1F3A4', 'name': 'Micrófono Stellar', ...}
+price = True
+
+    @pytest.mark.parametrize("price", [-0.01, -1, "abc", "", None, [], "nan", "inf", float("inf"), True])
+    def test_precios_invalidos(self, validator, valid_payload, price):
+        valid_payload["price"] = price
+&gt;       assert "price" in errors_of(validator, valid_payload)
+
+tests/unit/test_validators.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+validator = &lt;backend.validators.ProductValidator object at 0x1088198e0&gt;
+payload = {'category': 'Audio', 'description': 'Micrófono de condensador USB.', 'emoji': '#x1F3A4', 'name': 'Micrófono Stellar', ...}
+partial = False
+
+    def errors_of(validator, payload, partial=False):
+        with pytest.raises(ValidationError) as exc:
+&gt;           validator.validate(payload, partial=partial)
+E           Failed: DID NOT RAISE &lt;class 'backend.exceptions.ValidationError'&gt;
+
+tests/unit/test_validators.py:11: Failed</failure></testcase><testcase classname="tests.unit.test_validators.TestStock" name="test_stock_valido[0-0]" time="0.000" /><testcase classname="tests.unit.test_validators.TestStock" name="test_stock_valido[12-12]" time="0.000" /><testcase classname="tests.unit.test_validators.TestStock" name="test_stock_valido[500-500]" time="0.000" /><testcase classname="tests.unit.test_validators.TestStock" name="test_stock_invalido[-1]" time="0.000" /><testcase classname="tests.unit.test_validators.TestStock" name="test_stock_invalido[abc]" time="0.000" /><testcase classname="tests.unit.test_validators.TestStock" name="test_stock_invalido[2.5_0]" time="0.000" /><testcase classname="tests.unit.test_validators.TestStock" name="test_stock_invalido[2.5_1]" time="0.000"><failure message="Failed: DID NOT RAISE &lt;class 'backend.exceptions.ValidationError'&gt;">self = &lt;tests.unit.test_validators.TestStock object at 0x108622880&gt;
+validator = &lt;backend.validators.ProductValidator object at 0x108715b20&gt;
+valid_payload = {'category': 'Audio', 'description': 'Micrófono de condensador USB.', 'emoji': '#x1F3A4', 'name': 'Micrófono Stellar', ...}
+stock = 2.5
+
+    @pytest.mark.parametrize("stock", [-1, "abc", "2.5", 2.5, None, "", True])
+    def test_stock_invalido(self, validator, valid_payload, stock):
+        valid_payload["stock"] = stock
+&gt;       assert "stock" in errors_of(validator, valid_payload)
+
+tests/unit/test_validators.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+validator = &lt;backend.validators.ProductValidator object at 0x108715b20&gt;
+payload = {'category': 'Audio', 'description': 'Micrófono de condensador USB.', 'emoji': '#x1F3A4', 'name': 'Micrófono Stellar', ...}
+partial = False
+
+    def errors_of(validator, payload, partial=False):
+        with pytest.raises(ValidationError) as exc:
+&gt;           validator.validate(payload, partial=partial)
+E           Failed: DID NOT RAISE &lt;class 'backend.exceptions.ValidationError'&gt;
+
+tests/unit/test_validators.py:11: Failed</failure></testcase><testcase classname="tests.unit.test_validators.TestStock" name="test_stock_invalido[None]" time="0.000" /><testcase classname="tests.unit.test_validators.TestStock" name="test_stock_invalido[]" time="0.000" /><testcase classname="tests.unit.test_validators.TestStock" name="test_stock_invalido[True]" time="0.000"><failure message="Failed: DID NOT RAISE &lt;class 'backend.exceptions.ValidationError'&gt;">self = &lt;tests.unit.test_validators.TestStock object at 0x1086229a0&gt;
+validator = &lt;backend.validators.ProductValidator object at 0x108a47850&gt;
+valid_payload = {'category': 'Audio', 'description': 'Micrófono de condensador USB.', 'emoji': '#x1F3A4', 'name': 'Micrófono Stellar', ...}
+stock = True
+
+    @pytest.mark.parametrize("stock", [-1, "abc", "2.5", 2.5, None, "", True])
+    def test_stock_invalido(self, validator, valid_payload, stock):
+        valid_payload["stock"] = stock
+&gt;       assert "stock" in errors_of(validator, valid_payload)
+
+tests/unit/test_validators.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+validator = &lt;backend.validators.ProductValidator object at 0x108a47850&gt;
+payload = {'category': 'Audio', 'description': 'Micrófono de condensador USB.', 'emoji': '#x1F3A4', 'name': 'Micrófono Stellar', ...}
+partial = False
+
+    def errors_of(validator, payload, partial=False):
+        with pytest.raises(ValidationError) as exc:
+&gt;           validator.validate(payload, partial=partial)
+E           Failed: DID NOT RAISE &lt;class 'backend.exceptions.ValidationError'&gt;
+
+tests/unit/test_validators.py:11: Failed</failure></testcase><testcase classname="tests.unit.test_validators.TestEmoji" name="test_emoji_por_defecto" time="0.000" /><testcase classname="tests.unit.test_validators.TestValidacionParcial" name="test_solo_valida_campos_enviados" time="0.000" /><testcase classname="tests.unit.test_validators.TestValidacionParcial" name="test_parcial_tambien_rechaza_valores_invalidos" time="0.000" /><testcase classname="tests.unit.test_validators.TestValidacionParcial" name="test_parcial_vacio_no_cambia_nada" time="0.000" /></testsuite></testsuites>

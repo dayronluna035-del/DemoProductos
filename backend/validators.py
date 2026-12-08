@@ -1,6 +1,8 @@
 """Validación de datos de entrada."""
 from __future__ import annotations
 
+import math
+from numbers import Number
 from typing import Any, Callable, Dict, List
 
 from .exceptions import ValidationError
@@ -53,22 +55,30 @@ class ProductValidator:
 
     @staticmethod
     def _clean_price(value: Any) -> float:
+        message = "El precio debe ser un número mayor o igual a 0"
+        if isinstance(value, bool):  # True/False no son precios (bool hereda de int)
+            raise ValueError(message)
         try:
-            price = round(float(value), 2)
+            price = float(value)
         except (TypeError, ValueError):
-            price = -1
-        if price < 0:
-            raise ValueError("El precio debe ser un número mayor o igual a 0")
-        return price
+            raise ValueError(message) from None
+        if not math.isfinite(price) or price < 0:  # NaN/Infinity generarían JSON inválido
+            raise ValueError(message)
+        return round(price, 2)
 
     @staticmethod
     def _clean_stock(value: Any) -> int:
+        message = "El stock debe ser un entero mayor o igual a 0"
+        if isinstance(value, bool):
+            raise ValueError(message)
+        if isinstance(value, Number) and not float(value).is_integer():
+            raise ValueError(message)  # 2.5 no se trunca en silencio a 2
         try:
             stock = int(value)
-        except (TypeError, ValueError):
-            stock = -1
+        except (TypeError, ValueError, OverflowError):
+            raise ValueError(message) from None
         if stock < 0:
-            raise ValueError("El stock debe ser un entero mayor o igual a 0")
+            raise ValueError(message)
         return stock
 
     @staticmethod

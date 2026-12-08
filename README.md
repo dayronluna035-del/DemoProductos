@@ -55,3 +55,23 @@ static/js/app.js         # App, ApiClient, ProductStore, vistas y componentes
 | POST   | `/api/products/reset`   | Restaura los productos iniciales     |
 
 Las rutas de productos requieren la cabecera `Authorization: Bearer <token>`.
+
+## Pruebas
+
+```bash
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+python -m pytest --cov=backend --cov-report=term-missing
+```
+
+| Suite | Carpeta | Marcador |
+|-------|---------|----------|
+| Unitarias | `tests/unit` | `-m unit` |
+| Integración (API HTTP) | `tests/integration` | `-m integration` |
+| Aceptación (historias de usuario) | `tests/acceptance` | `-m acceptance` |
+| Seguridad | `tests/security` | `-m security` |
+| Rendimiento | `tests/performance` | `-m performance` |
+| E2E de interfaz | `tests/e2e/ui_e2e.js` | se pega en la consola del navegador |
+
+El informe completo con resultados, defectos encontrados y evidencias está en
+[`reports/Informe_de_Pruebas_DemoProductos.docx`](reports/Informe_de_Pruebas_DemoProductos.docx).

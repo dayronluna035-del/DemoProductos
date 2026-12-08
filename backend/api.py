@@ -6,7 +6,7 @@ from typing import Callable, List
 
 from flask import Blueprint, g, jsonify, request
 
-from .exceptions import AppError
+from .exceptions import AppError, ValidationError
 from .services import AuthService, ProductService, SessionManager
 from .validators import ProductValidator
 
@@ -29,7 +29,12 @@ class BaseController:
 
     @staticmethod
     def _json() -> dict:
-        return request.get_json(silent=True) or {}
+        data = request.get_json(silent=True)
+        if data is None:
+            return {}
+        if not isinstance(data, dict):
+            raise ValidationError("El cuerpo de la petición debe ser un objeto JSON")
+        return data
 
     def authenticated(self, fn: Callable) -> Callable:
         """Decorador: carga la sesión del token Bearer en `g.session`."""

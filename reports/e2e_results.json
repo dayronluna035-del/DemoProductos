@@ -1,0 +1,23 @@
+[
+  {"id": "E2E-01", "name": "Login con campos vacíos muestra aviso", "resultado": "PASA", "ms": 21},
+  {"id": "E2E-02", "name": "Login con contraseña incorrecta es rechazado", "resultado": "PASA", "ms": 66},
+  {"id": "E2E-03", "name": "Botón de ojo muestra y oculta la contraseña", "resultado": "PASA", "ms": 2},
+  {"id": "E2E-04", "name": "Login válido (Autocompletar) abre el panel", "resultado": "PASA", "ms": 51},
+  {"id": "E2E-05", "name": "Métricas iniciales correctas", "resultado": "PASA", "ms": 766},
+  {"id": "E2E-06", "name": "Chips de categoría con contadores", "resultado": "PASA", "ms": 0},
+  {"id": "E2E-07", "name": "Formulario vacío marca los campos con error", "resultado": "PASA", "ms": 77},
+  {"id": "E2E-08", "name": "Crear producto válido lo añade a la lista", "resultado": "PASA", "ms": 219},
+  {"id": "E2E-09", "name": "Editar producto precarga datos y guarda cambios", "resultado": "PASA", "ms": 568},
+  {"id": "E2E-10", "name": "La tecla Escape cierra el modal sin guardar", "resultado": "PASA", "ms": 4},
+  {"id": "E2E-11", "name": "Cancelar la eliminación conserva el producto", "resultado": "PASA", "ms": 402},
+  {"id": "E2E-12", "name": "Confirmar la eliminación quita el producto", "resultado": "PASA", "ms": 719},
+  {"id": "E2E-13", "name": "Búsqueda por texto filtra en tiempo real", "resultado": "PASA", "ms": 3},
+  {"id": "E2E-14", "name": "Filtro por categoría", "resultado": "PASA", "ms": 1},
+  {"id": "E2E-15", "name": "Ordenar por precio (mayor y menor)", "resultado": "PASA", "ms": 4},
+  {"id": "E2E-16", "name": "Cambio a vista de tabla y regreso a tarjetas", "resultado": "PASA", "ms": 1},
+  {"id": "E2E-17", "name": "Nombre con HTML malicioso se muestra como texto (XSS)", "resultado": "PASA", "ms": 676},
+  {"id": "E2E-18", "name": "Cerrar sesión vuelve al login y borra el token", "resultado": "PASA", "ms": 52},
+  {"id": "E2E-19", "name": "Al refrescar se mantiene la sesión y se restauran los 8 productos", "resultado": "PASA", "ms": null},
+  {"id": "E2E-20", "name": "Tras cerrar sesión y refrescar se queda en el login", "resultado": "PASA", "ms": null},
+  {"id": "E2E-21", "name": "Vista móvil 375 px sin desbordamiento horizontal (login y panel)", "resultado": "PASA", "ms": null}
+]

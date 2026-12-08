@@ -1,0 +1,22 @@
+{
+  "servicio_crear_1000": {
+    "seconds": 0.0047,
+    "threshold": 1.0,
+    "detail": "1000 altas con validación (capa de servicio)"
+  },
+  "api_crear_200": {
+    "seconds": 0.0439,
+    "threshold": 2.0,
+    "detail": "200 peticiones POST /api/products"
+  },
+  "api_listar_208": {
+    "seconds": 0.0034,
+    "threshold": 0.2,
+    "detail": "GET /api/products con 208 productos"
+  },
+  "api_login_100": {
+    "seconds": 0.0236,
+    "threshold": 2.0,
+    "detail": "100 inicios de sesión consecutivos"
+  }
+}
